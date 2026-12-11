@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/licence-MIT-f472b6" alt="Licence MIT">
+  <img src="https://img.shields.io/badge/licence-AGPL--3.0-f472b6" alt="Licence AGPL-3.0">
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2020.11-f472b6" alt="Node 20.11 ou plus">
   <img src="https://img.shields.io/badge/PRONOTE-2026-f472b6" alt="Compatible PRONOTE 2026">
   <img src="https://img.shields.io/badge/transports-GTFS%20%2B%20GTFS--RT-f472b6" alt="GTFS et GTFS-RT">
@@ -214,6 +214,6 @@ Les contributions sont bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-[MIT](LICENSE). Polices sous SIL Open Font License, lecteur de QR code [jsQR](https://github.com/cozmo/jsQR) sous Apache 2.0.
+[GNU AGPL-3.0](LICENSE) : tu peux utiliser, modifier et partager Mnémosyne ; si tu fais tourner une version modifiée pour d’autres, tu dois leur donner accès à ton code. Polices sous SIL Open Font License, lecteur de QR code [jsQR](https://github.com/cozmo/jsQR) sous Apache 2.0.
 
 Mnémosyne n'est ni affiliée à Index Éducation, éditeur de PRONOTE, ni à Discord.
