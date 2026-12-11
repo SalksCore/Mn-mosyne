@@ -4,26 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0e0d11">
+  <meta name="theme-color" content="#1c1517">
   <title>Mnémosyne · Accès au panneau</title>
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/panel.css">
+  <script>try { var t = localStorage.getItem("mnemo-theme"); document.documentElement.dataset.theme = t === "light" || t === "dark" ? t : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch {}</script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/" aria-label="Mnémosyne"><img src="/img/logo-dark.svg" alt="Mnémosyne." width="598" height="110"></a>
-      <span class="product">PANNEAU</span>
+      <a class="brand" href="/" aria-label="Mnémosyne, accueil du panneau"><svg class="gl" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="20" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="3.4" opacity=".55"/></svg>Mnémosyne</a>
+      <a class="by" href="https://salks.me" aria-label="by Salks.">by&nbsp;<svg class="sk-salks" viewBox="-30 -116 440 124" role="img" aria-label="Salks."><mask id="skm" maskUnits="userSpaceOnUse" x="-60" y="-220" width="520" height="300"><rect x="-60" y="-220" width="520" height="300" fill="#fff"/><polygon points="-26,6 44,6 84,-47 9,-47" fill="#000"/></mask><text class="w" x="0" y="0" font-size="150" font-weight="700" letter-spacing="-5" mask="url(#skm)">Salks</text><polygon class="a" points="-18,0 38,0 68,-36 12,-36"/><circle class="a" cx="386" cy="-17" r="17"/></svg></a>
+      <span class="product">Panneau</span>
       <span class="spacer"></span>
       <span class="status-pill"><i></i><span>Accès privé</span></span>
+      <button class="icon-btn" id="theme" aria-label="Changer de thème"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
     </div>
   </header>
 
   <main class="login-page">
     <section class="login-card">
       <div class="login-copy" id="copy">
-        <span class="kicker"><i></i>Mnémosyne · la mémoire de l'élève</span>
-        <h1>Entre dans ta Mnémosyne<span class="dot">.</span></h1>
+        <span class="kicker"><i></i>La mémoire de l'élève</span>
+        <h1>Entre dans ta <span class="dot">Mnémosyne</span>.</h1>
         <p class="lead">Ton panneau rassemble tous les réglages : connexion PRONOTE, alertes, briefs, sac, trajets et thèmes. Il ne s'ouvre qu'avec un lien personnel.</p>
       </div>
 
@@ -47,13 +50,12 @@
         <div id="error" class="notice err" hidden></div>
         <button class="btn primary" type="submit" id="submit">Entrer</button>
       </form>
+      <p class="login-foot">Open source · tes données restent sur ton installation.</p>
     </section>
-    <p class="login-foot">Open source · tes données restent sur ton installation<span class="dot">.</span></p>
+    
   </main>
 
-  <script src="/static/pantheon.js"></script>
   <script>
-    Pantheon.layer(document.getElementById("copy"), { seed: 11 });
     if (new URLSearchParams(location.search).has("lien")) document.getElementById("expired").hidden = false;
     document.getElementById("form").addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -77,5 +79,6 @@
       }
     });
   </script>
+  <script>document.getElementById("theme").addEventListener("click", () => { const v = document.documentElement.dataset.theme === "light" ? "dark" : "light"; document.documentElement.dataset.theme = v; try { localStorage.setItem("mnemo-theme", v); } catch {} document.dispatchEvent(new Event("mnemo-theme")); });</script>
 </body>
 </html>

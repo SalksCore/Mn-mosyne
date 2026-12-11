@@ -230,7 +230,6 @@
 
   function hero(k, title, lead, actions = []) {
     const el = h("section", { class: "hero" }, h("div", { class: "hero-inner" }, kicker(k), dotTitle("h1", title), lead ? h("p", { class: "lead" }, lead) : null, actions.length ? h("div", { class: "actions" }, actions) : null));
-    Pantheon.layer(el, { seed: title.length + 3 });
     return el;
   }
 
@@ -962,8 +961,7 @@
       hero("Thèmes", "Apparence", "Le thème du panneau, celui de chaque image envoyée, et la couleur de chaque matière."),
       card("Panneau", "Thème du panneau", "Mémorisé dans ce navigateur.",
         segmented([["dark", "Nuit"], ["light", "Jour"]], panelTheme, (v) => {
-          if (v === "light") document.documentElement.dataset.theme = "light";
-          else delete document.documentElement.dataset.theme;
+          document.documentElement.dataset.theme = v;
           try { localStorage.setItem("mnemo-theme", v); } catch {}
         }),
       ),
